@@ -1,17 +1,14 @@
-[
+{
+  "students": [
     {
-        "name": "Rahul",
-        "course": "Python",
-        "city": "Ahmedabad"
+      "id": 1,
+      "name": "Rahul",
+      "course": "Cloud Computing"
     },
     {
-        "name": "Amit",
-        "course": "Flask",
-        "city": "Surat"
-    },
-    {
-        "name": "Dev",
-        "course": "MongoDB",
-        "city": "Ahmedabad"
+      "id": 2,
+      "name": "Dev",
+      "course": "DevOps"
     }
-]
+  ]
+}
