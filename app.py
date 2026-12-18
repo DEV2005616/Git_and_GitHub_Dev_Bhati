@@ -97,3 +97,34 @@ def success():
 
 if __name__ == "__main__":
     app.run(debug=True)
+import os
+from flask import request, jsonify
+from pymongo import MongoClient
+
+mongo_client = MongoClient(os.getenv("MONGO_URI"))
+
+db = mongo_client["TodoDatabase"]
+todo_collection = db["TodoItems"]
+
+
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+
+    data = request.get_json(silent=True) if request.is_json else request.form
+
+    item_name = data.get("itemName")
+    item_description = data.get("itemDescription")
+
+    if not item_name or not item_description:
+        return jsonify({
+            "error": "Both fields are required"
+        }), 400
+
+    todo_collection.insert_one({
+        "itemName": item_name,
+        "itemDescription": item_description
+    })
+
+    return jsonify({
+        "message": "Todo item saved successfully"
+    }), 201
