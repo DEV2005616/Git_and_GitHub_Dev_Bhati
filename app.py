@@ -97,3 +97,6 @@ def success():
 
 if __name__ == "__main__":
     app.run(debug=True)
+@app.route('/todo')
+def todo():
+    return render_template('todo.html')
